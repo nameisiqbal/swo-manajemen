@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PaketLayanan;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
 class PaketLayananController extends Controller
@@ -15,7 +16,18 @@ class PaketLayananController extends Controller
             $query->where('nama_paket', 'like', "%{$search}%")
                   ->orWhere('cakupan_layanan', 'like', "%{$search}%")
                   ->orWhere('jumlah_kru', 'like', "%{$search}%");
-        })->orderBy('id')->get();
+        })
+            ->orderByRaw("
+                CASE LOWER(TRIM(nama_paket))
+                    WHEN 'paket a' THEN 1
+                    WHEN 'paket b' THEN 2
+                    WHEN 'paket c' THEN 3
+                    WHEN 'paket d' THEN 4
+                    ELSE 5
+                END
+            ")
+            ->orderBy('id')
+            ->get();
 
         return view('paket-layanan.index', compact('paketLayanan', 'search'));
     }
@@ -66,9 +78,14 @@ class PaketLayananController extends Controller
 
     public function destroy(PaketLayanan $paketLayanan)
     {
-        $paketLayanan->delete();
+        try {
+            $paketLayanan->delete();
 
-        return redirect()->route('paket-layanan.index')
-            ->with('success', 'Paket layanan berhasil dihapus.');
+            return redirect()->route('paket-layanan.index')
+                ->with('success', 'Paket layanan berhasil dihapus.');
+        } catch (QueryException $e) {
+            return redirect()->route('paket-layanan.index')
+                ->with('error', 'Paket layanan tidak dapat dihapus karena masih digunakan pada data pemesanan.');
+        }
     }
 }

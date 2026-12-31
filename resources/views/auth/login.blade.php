@@ -158,15 +158,6 @@
             border-color: var(--swo-gold-hover);
             color: #2A2110;
         }
-        .link-gold {
-            color: var(--swo-bgold);
-            text-decoration: none;
-            font-size: 0.83rem;
-        }
-        .link-gold:hover {
-            color: var(--swo-forest);
-            text-decoration: underline;
-        }
         .login-footer {
             border-top: 1px solid #E5D9C3;
             margin-top: 1.5rem;
@@ -334,7 +325,7 @@
                     <input class="form-check-input" type="checkbox" name="remember" id="remember">
                     <label class="form-check-label small" for="remember" style="color: #5A6B65;">Ingat Saya</label>
                 </div>
-                <a href="#" class="link-gold">Lupa Password?</a>
+                {{-- <a href="#" class="link-gold">Lupa Password?</a> --}}
             </div>
 
             <button type="submit" class="btn btn-gold w-100">LOGIN</button>
